@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline - EASYकक्षा</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fdf8f3 100%);
+      color: #374151;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      max-width: 500px;
+      width: 100%;
+      padding: 3rem 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    h1 {
+      color: #1f2937;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+    .offline-features {
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      text-align: left;
+    }
+    .offline-features h3 {
+      margin-top: 0;
+      color: #0ea5e9;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .offline-features ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+    }
+    .offline-features li {
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .feature-icon {
+      font-size: 1.2rem;
+      width: 1.5rem;
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .footer-note {
+      font-size: 0.875rem;
+      color: #9ca3af;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .connection-status {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 0.5rem;
+      color: #92400e;
+      font-size: 0.875rem;
+    }
+    @media (max-width: 640px) {
+      .container {
+        margin: 1rem;
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .subtitle {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🌐</div>
+    <h1>Working Offline</h1>
+    <p class="subtitle">
+      You're currently offline, but you can still access many features 
+      designed for rural connectivity challenges.
+    </p>
+    
+    <div class="offline-features">
+      <h3>
+        <span>📱</span>
+        Available Offline
+      </h3>
+      <ul>
+        <li>
+          <span class="feature-icon">📚</span>
+          <span>Downloaded lessons and course materials</span>
+        </li>
+        <li>
+          <span class="feature-icon">🎧</span>
+          <span>Offline audio sessions and recordings</span>
+        </li>
+        <li>
+          <span class="feature-icon">📝</span>
+          <span>Practice quizzes and assignments</span>
+        </li>
+        <li>
+          <span class="feature-icon">💬</span>
+          <span>Draft messages (will sync when online)</span>
+        </li>
+        <li>
+          <span class="feature-icon">📊</span>
+          <span>View your learning progress and scores</span>
+        </li>
+        <li>
+          <span class="feature-icon">📖</span>
+          <span>Access study guides and documentation</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="connection-status">
+      <strong>⚡ Smart Sync:</strong> Your activities will automatically sync when connection is restored.
+    </div>
+    
+    <p style="margin-top: 2rem;">
+      <button onclick="checkConnection()" class="btn" id="retryBtn">
+        Check Connection
+      </button>
+    </p>
+    
+    <div class="footer-note">
+      <strong>EASYकक्षा</strong><br>
+      Designed for areas with limited connectivity.<br>
+      Your education continues even when the internet doesn't.
+    </div>
+  </div>
+
+  <script>
+    let retryCount = 0;
+    const maxRetries = 3;
+    
+    function checkConnection() {
+      const btn = document.getElementById('retryBtn');
+      btn.textContent = 'Checking...';
+      btn.disabled = true;
+      
+      // Try to fetch a small resource to test connectivity
+      fetch('/api/ping', { 
+        method: 'GET',
+        cache: 'no-cache'
+      })
+      .then(response => {
+        if (response.ok) {
+          btn.textContent = '✓ Connected! Redirecting...';
+          btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1000);
+        } else {
+          throw new Error('Connection test failed');
+        }
+      })
+      .catch(() => {
+        retryCount++;
+        btn.disabled = false;
+        
+        if (retryCount >= maxRetries) {
+          btn.textContent = 'Still Offline';
+          btn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+          
+          // Show additional help after multiple failed attempts
+          setTimeout(() => {
+            btn.textContent = 'Try Again';
+            btn.style.background = 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)';
+            retryCount = 0;
+          }, 3000);
+        } else {
+          btn.textContent = `No Connection (${retryCount}/${maxRetries})`;
+          setTimeout(() => {
+            btn.textContent = 'Check Connection';
+          }, 2000);
+        }
+      });
+    }
+    
+    // Automatically check connection every 30 seconds
+    setInterval(() => {
+      if (navigator.onLine) {
+        fetch('/api/ping', { method: 'GET', cache: 'no-cache' })
+          .then(response => {
+            if (response.ok) {
+              // Show a subtle notification that connection is restored
+              const notification = document.createElement('div');
+              notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+              `;
+              notification.innerHTML = '🌐 Connection restored! <a href="/" style="color: white; text-decoration: underline;">Refresh</a>';
+              document.body.appendChild(notification);
+              
+              setTimeout(() => {
+                notification.remove();
+              }, 5000);
+            }
+          })
+          .catch(() => {
+            // Still offline
+          });
+      }
+    }, 30000);
+    
+    // Add CSS animation for notification
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
